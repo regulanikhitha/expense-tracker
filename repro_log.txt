@@ -1,0 +1,6 @@
+Register Response:
+Status: 200
+Body: {"id":1,"username":"testuser_1770305357840","email":"test_1770305357840@example.com"}
+Login Response:
+Status: 200
+Body: {"message":"Logged in successfully","user":{"id":1,"username":"testuser_1770305357840"}}

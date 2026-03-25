@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar glass-panel"
+            style="border-radius: 0; margin: 0; border: none; border-right: 1px solid var(--glass-border);">
+            <div style="padding: 0 1rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                <ion-icon name="wallet-outline" style="font-size: 1.5rem; color: var(--primary-color);"></ion-icon>
+                <h2 style="font-size: 1.2rem; font-weight: 700;">ExpenseTrack</h2>
+            </div>
+
+            <a href="dashboard.html" class="nav-link active">
+                <ion-icon name="grid-outline"></ion-icon>
+                <span>Dashboard</span>
+            </a>
+            <a href="expenses.html" class="nav-link">
+                <ion-icon name="card-outline"></ion-icon>
+                <span>Expenses</span>
+            </a>
+            <a href="income.html" class="nav-link">
+                <ion-icon name="cash-outline"></ion-icon>
+                <span>Income</span>
+            </a>
+            <a href="budgets.html" class="nav-link">
+                <ion-icon name="pie-chart-outline"></ion-icon>
+                <span>Budgets</span>
+            </a>
+            <a href="reports.html" class="nav-link">
+                <ion-icon name="bar-chart-outline"></ion-icon>
+                <span>Reports</span>
+            </a>
+
+            <div style="margin-top: auto;">
+                <button id="logout-btn" class="nav-link"
+                    style="width: 100%; background: transparent; border: none; cursor: pointer;">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem;">Dashboard</h1>
+                    <p style="color: #94a3b8;">Welcome back, <span id="user-name">User</span></p>
+                </div>
+                <div class="nav-link"
+                    style="background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 0.5rem 1rem;">
+                    <span id="current-date"></span>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <div class="dashboard-grid">
+                <div class="glass-panel stat-card">
+                    <div class="flex justify-between items-center">
+                        <span style="color: #94a3b8;">Total Balance</span>
+                        <div
+                            style="background: rgba(99, 102, 241, 0.2); padding: 0.5rem; border-radius: 0.5rem; color: var(--primary-color);">
+                            <ion-icon name="wallet"></ion-icon>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="total-balance">$0.00</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="flex justify-between items-center">
+                        <span style="color: #94a3b8;">Total Income</span>
+                        <div
+                            style="background: rgba(16, 185, 129, 0.2); padding: 0.5rem; border-radius: 0.5rem; color: var(--success-color);">
+                            <ion-icon name="trending-up"></ion-icon>
+                        </div>
+                    </div>
+                    <div class="stat-value text-success" id="total-income">$0.00</div>
+                </div>
+                <div class="glass-panel stat-card">
+                    <div class="flex justify-between items-center">
+                        <span style="color: #94a3b8;">Total Expenses</span>
+                        <div
+                            style="background: rgba(239, 68, 68, 0.2); padding: 0.5rem; border-radius: 0.5rem; color: var(--danger-color);">
+                            <ion-icon name="trending-down"></ion-icon>
+                        </div>
+                    </div>
+                    <div class="stat-value text-danger" id="total-expenses">$0.00</div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions Table -->
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 style="font-size: 1.1rem; font-weight: 600;">Recent Expenses</h3>
+                    <a href="expenses.html"
+                        style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">View All</a>
+                </div>
+                <div class="table-container">
+                    <table id="recent-expenses-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

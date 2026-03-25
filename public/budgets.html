@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Budgets</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar glass-panel"
+            style="border-radius: 0; margin: 0; border: none; border-right: 1px solid var(--glass-border);">
+            <div style="padding: 0 1rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                <ion-icon name="wallet-outline" style="font-size: 1.5rem; color: var(--primary-color);"></ion-icon>
+                <h2 style="font-size: 1.2rem; font-weight: 700;">ExpenseTrack</h2>
+            </div>
+
+            <a href="dashboard.html" class="nav-link">
+                <ion-icon name="grid-outline"></ion-icon>
+                <span>Dashboard</span>
+            </a>
+            <a href="expenses.html" class="nav-link">
+                <ion-icon name="card-outline"></ion-icon>
+                <span>Expenses</span>
+            </a>
+            <a href="income.html" class="nav-link">
+                <ion-icon name="cash-outline"></ion-icon>
+                <span>Income</span>
+            </a>
+            <a href="budgets.html" class="nav-link active">
+                <ion-icon name="pie-chart-outline"></ion-icon>
+                <span>Budgets</span>
+            </a>
+            <a href="reports.html" class="nav-link">
+                <ion-icon name="bar-chart-outline"></ion-icon>
+                <span>Reports</span>
+            </a>
+
+            <div style="margin-top: auto;">
+                <button id="logout-btn" class="nav-link"
+                    style="width: 100%; background: transparent; border: none; cursor: pointer;">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="flex justify-between items-center mb-8">
+                <h1 style="font-size: 1.8rem; font-weight: 700;">Budgets</h1>
+                <input type="month" id="budget-month" class="form-control" style="width: auto;">
+            </header>
+
+            <!-- Add Budget Form -->
+            <div class="glass-panel mb-8" style="padding: 1.5rem;">
+                <h3 class="mb-4" style="font-size: 1.1rem; font-weight: 600;">Set Monthly Budget</h3>
+                <form id="budget-form" class="flex gap-4 items-end" style="flex-wrap: wrap;">
+                    <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 200px;">
+                        <label class="form-label">Category</label>
+                        <select id="category-select" class="form-control" required>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                        <label class="form-label">Limit Amount</label>
+                        <input type="number" id="budget-amount" class="form-control" placeholder="Amount" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Set Budget</button>
+                </form>
+            </div>
+
+            <!-- Budgets List -->
+            <div id="budgets-container" class="dashboard-grid">
+                <!-- Populated by JS -->
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/budgets.js"></script>
+</body>
+
+</html>
